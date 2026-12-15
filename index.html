@@ -1,374 +1,1158 @@
 <!DOCTYPE html>
-
-<html lang="id">
-
+<html lang="id" class="scroll-smooth">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student-Led Conference - Teknik Pemesinan (Swiss-Grid Editorial)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --canvas: #F4F3EF;
+      --paper: #FFFFFF;
+      --ink: #121316;
+      --accent: #E84A27;
+      --muted: #5A5D65;
+    }
 
-<meta charset="UTF-8">
+    * {
+      box-sizing: border-box;
+    }
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    html {
+      scroll-behavior: smooth;
+    }
 
-<meta name="theme-color" content="#100923">
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
 
-<title>For Caca ♡ — Happy Birthday</title>
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
 
-<style>
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+    /* Swiss-Grid Technical Paper Canvas */
+    .bg-swiss-paper {
+      background-color: #F4F3EF;
+      background-image: 
+        linear-gradient(rgba(18, 19, 22, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(18, 19, 22, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
 
-:root{--pink:#ff6fae;--gold:#ffd783;--lilac:#c8aaff;--white:#fff8ff;--muted:#d2c5e6}
+    .bg-swiss-alt {
+      background-color: #ECEAE4;
+      background-image: 
+        radial-gradient(rgba(18, 19, 22, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
 
-*{box-sizing:border-box}
+    .bg-carbon-grid {
+      background-color: #121316;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
 
-html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+    /* Architectural Card Border & Shadow */
+    .swiss-card {
+      background-color: #FFFFFF;
+      border: 1.5px solid #121316;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0px #121316;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
 
-body{margin:0;background:#100923;color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    .swiss-card-flat {
+      background-color: #FFFFFF;
+      border: 1.5px solid #121316;
+      border-radius: 14px;
+    }
 
-body.locked{overflow:hidden}
+    .swiss-card-accent {
+      background-color: #121316;
+      color: #FFFFFF;
+      border: 1.5px solid #121316;
+      border-radius: 14px;
+      box-shadow: 5px 5px 0px #E84A27;
+    }
 
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+    /* Section Full-Height Layout */
+    .slc-section {
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 5.25rem;
+      padding-bottom: 3.75rem;
+      border-bottom: 1.5px solid #121316;
+    }
 
-.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 15% 15%,#58245c 0,transparent 36%),radial-gradient(ellipse at 88% 70%,#242c69 0,transparent 42%),linear-gradient(140deg,#100923,#1b1040 58%,#10182f)}
+    /* Editable Text Styling */
+    [contenteditable="true"] {
+      cursor: text;
+      border-radius: 4px;
+      transition: background-color 0.15s ease, outline 0.15s ease;
+    }
 
-.bg:after{content:"";position:absolute;inset:0;opacity:.28;background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 80px,#ffe6a8,transparent),radial-gradient(1px 1px at 150px 160px,#fff,transparent);background-size:210px 190px;animation:stars 5s ease-in-out infinite alternate}
+    [contenteditable="true"]:hover {
+      outline: 1.5px dashed #E84A27;
+      background-color: rgba(232, 74, 39, 0.06);
+    }
 
-@keyframes stars{to{opacity:.75;transform:translateY(-7px)}}
+    [contenteditable="true"]:focus {
+      outline: 2px solid #E84A27;
+      background-color: rgba(232, 74, 39, 0.1);
+    }
 
-.screen{position:relative;min-height:100svh;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding:35px 18px}
+    /* Interactive Status Option in Section 06 */
+    .status-option {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      font-size: 13px;
+      color: #5A5D65;
+      user-select: none;
+    }
 
-.wrap{width:min(820px,100%);text-align:center;padding:clamp(24px,5vw,54px);border:1px solid #ffffff27;border-radius:30px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 25px 90px #05031355,inset 0 1px 0 #ffffff1b;backdrop-filter:blur(14px);animation:floatin .8s ease both}
+    .status-option:hover {
+      background-color: #F4F3EF;
+      border-color: #121316;
+      color: #121316;
+    }
 
-@keyframes floatin{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+    .status-option.checked {
+      background-color: #E84A27;
+      border-color: #121316;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
 
-.kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#f9cde7;font-weight:800}
+    /* Photo Upload Slot in Section 05 */
+    .photo-slot {
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
 
-h1,h2{font-family:'Playfair Display',serif;letter-spacing:-.04em}
+    .photo-slot:hover .photo-overlay {
+      opacity: 1;
+    }
 
-h1{font-size:clamp(3.8rem,13vw,7.5rem);line-height:.95;margin:18px 0;background:linear-gradient(110deg,#fff 12%,#ffd783 42%,#ff78b5 70%,#c8aaff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 19, 22, 0.82);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
 
-h2{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.05;margin:14px 0 22px}
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F3EF;
+      border-left: 1px solid #121316;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #121316;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E84A27;
+    }
 
-p{line-height:1.85;color:#e9def5}
+    /* Print Styles - 1 Section per Landscape Page */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
 
-.big-emoji{font-size:clamp(3.6rem,10vw,6rem);display:block;filter:drop-shadow(0 0 22px #ff6fae55);animation:bob 3s ease-in-out infinite}
+      html, body {
+        background: #F4F3EF !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
 
-@keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
+      #top-navbar, #toast-notification, .no-print {
+        display: none !important;
+      }
 
-.gradient-text{background:linear-gradient(100deg,#ffd783,#ff80b7,#c8aaff);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .slc-section {
+        min-height: 100vh !important;
+        height: 100vh !important;
+        padding-top: 1.75rem !important;
+        padding-bottom: 1.75rem !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        border-bottom: none !important;
+        overflow: hidden !important;
+      }
 
-.btn{font:800 .94rem 'DM Sans',sans-serif;border:0;border-radius:999px;padding:14px 22px;cursor:pointer;transition:transform .2s,box-shadow .2s;background:linear-gradient(110deg,#ffd783,#ff83b6);color:#24112f;box-shadow:0 10px 30px #ff6fae25;display:inline-flex;gap:9px;align-items:center;justify-content:center;text-decoration:none}
-
-.btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px #ff6fae38}
-
-.btn.ghost{background:#ffffff10;color:white;border:1px solid #ffffff38;box-shadow:none}
-
-.btnrow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
-
-.small{font-size:.78rem;color:#bdb0d4}
-
-.progress{position:fixed;top:0;left:0;right:0;height:3px;background:#ffffff12;z-index:4}
-
-.progress span{display:block;width:20%;height:100%;background:linear-gradient(90deg,#ffd783,#ff6fae,#c8aaff);transition:width .4s}
-
-.step-tag{display:inline-block;border:1px solid #ffffff30;background:#ffffff0b;border-radius:99px;padding:8px 13px;font-size:.75rem;letter-spacing:.12em;color:#f5cbe8}
-
-.message{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,3.8vw,2rem);max-width:620px;margin:0 auto;color:#fff6fc;line-height:1.7}
-
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:600px;margin:24px auto 10px}
-
-.photo{margin:0;padding:7px 7px 11px;background:#ffffff12;border:1px solid #ffffff2c;border-radius:15px;transform:rotate(-2deg);transition:.25s}
-
-.photo:nth-child(2){transform:translateY(8px) rotate(2deg)}.photo:nth-child(3){transform:rotate(-1deg)}
-
-.photo:hover{transform:translateY(-5px) rotate(0) scale(1.02)}
-
-.photo img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border-radius:10px;background:#34264c}
-
-.photo figcaption{font: .75rem 'Playfair Display',serif;color:#ffe4f3;padding-top:8px}
-
-.modal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:#080516d9;backdrop-filter:blur(15px);opacity:1;visibility:visible;transition:opacity .4s,visibility .4s}
-
-.modal.hidden{opacity:0;visibility:hidden;pointer-events:none}
-
-.modal-card{width:min(490px,100%);text-align:center;padding:clamp(26px,6vw,44px) 25px;border-radius:28px;border:1px solid #ffffff32;background:linear-gradient(145deg,#39204fef,#17112ff5);box-shadow:0 30px 100px #0008;animation:pop .55s cubic-bezier(.2,.9,.25,1.2) both}
-
-@keyframes pop{from{transform:scale(.82) translateY(18px);opacity:0}to{transform:none;opacity:1}}
-
-.modal-card h2{font-size:clamp(2rem,8vw,3.1rem);margin:14px 0}
-
-.modal-card p{margin:0 auto 22px}
-
-.modal-icon{font-size:3.6rem;display:block;animation:bob 2.4s infinite}
-
-#musicToggle{position:fixed;right:16px;bottom:16px;z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff45;background:#2a1a48;color:#fff;font-size:1.1rem;display:none;cursor:pointer;box-shadow:0 8px 25px #0004}
-
-.final-card{border-color:#ffd78365;box-shadow:0 0 70px #ff6fae15,0 25px 90px #05031355}
-
-@media(max-width:500px){.wrap{border-radius:23px;padding:25px 17px}.gallery{gap:7px}.photo{padding:5px 5px 8px;border-radius:11px}.photo img{border-radius:7px}.photo figcaption{font-size:.61rem}.btn{width:100%}.btnrow{gap:9px}.screen{padding:18px 12px}}
-
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-
-</style>
-
+      .slc-section:last-of-type {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+  </style>
 </head>
-
-<body class="locked">
-
-<div class="bg"></div><canvas id="fx"></canvas>
-
-<div class="progress"><span id="progressBar"></span></div>
-
-<button id="musicToggle" aria-label="Jeda atau putar musik">♫</button>
-<audio id="birthdayMusic" src="musik/malam.mp3" preload="auto" loop></audio>
-
-
-
-<section class="screen" id="step1">
-
- <div class="wrap">
-
-  <span class="kicker">a little surprise for you</span>
-
-  <span class="big-emoji">🎂</span>
-
-  <h1>Happy<br>Birthday<br><span style="font-size:.58em">Caca!</span></h1>
-
-  <p>Hari spesialmu harus dimulai dengan sesuatu yang manis. Siap buat kejutan kecil? ✨</p>
-
-  <div class="btnrow"><button class="btn next" data-next="step2">Buka kejutan <span>↓</span></button></div>
-
-  <p class="small">01 / 05 · made Fendi ♡</p>
-
- </div>
-
-</section>
-
-
-
-<section class="screen" id="step2">
-
- <div class="wrap">
-
-  <span class="step-tag">02 / A LITTLE WISH</span>
-
-  <span class="big-emoji">🌷</span>
-
-  <h2>Untuk <span class="gradient-text">Caca</span></h2>
-
-  <p class="message">Semoga di umur yang baru ini, kamu selalu punya alasan buat tersenyum—bahkan di hari yang terasa berat, Meskipun udah telat beberapa hari</p>
-
-  <div class="btnrow"><button class="btn next" data-next="step3">Lanjut baca <span>↓</span></button></div>
-
- </div>
-
-</section>
-
-
-
-<section class="screen" id="step3">
-
- <div class="wrap">
-
-  <span class="step-tag">03 / MAY YOUR DREAMS GLOW</span>
-
-  <span class="big-emoji">✨</span>
-
-  <h2>Mimpi yang <span class="gradient-text">indah</span></h2>
-
-  <p class="message">Semoga satu per satu hal yang kamu impikan menemukan jalannya. Semoga usaha kecilmu berbuah bahagia yang besar.</p>
-
-  <div class="btnrow"><button class="btn next" data-next="step4">Masih ada lagi <span>↓</span></button></div>
-
- </div>
-
-</section>
-
-
-
-<section class="screen" id="step4">
-
- <div class="wrap">
-
-  <span class="step-tag">04 / LITTLE MOMENTS</span>
-
-  <h2>Potongan momen <span class="gradient-text">Caca</span></h2>
-
-  <p>Sementara pakai foto ini dulu ya hehe, gak punya foto lain 💗</p>
-
-
-
-<div class="gallery">
-
-  <figure class="photo">
-
-    <img src="img/img1.jpg" alt="Foto Caca 1">
-
-    <figcaption>Lucu tapi tangannya loh ♡</figcaption>
-
-  </figure>
-
-
-
-  <figure class="photo">
-
-    <img src="img/img2.jpg" alt="Foto Caca 2">
-
-    <figcaption>sweet memories ✨</figcaption>
-
-  </figure>
-
-
-
-  <figure class="photo">
-
-    <img src="img/img3.jpg" alt="Foto Caca 3">
-
-    <figcaption>keep shining 💗</figcaption>
-
-  </figure>
-
-</div>
-
-
-
-  <div class="btnrow"><button class="btn next" data-next="step5">Satu pesan terakhir <span>↓</span></button></div>
-
- </div>
-
-</section>
-
-
-
-<section class="screen" id="step5">
-
- <div class="wrap final-card">
-
-  <span class="step-tag">05 / FROM THE HEART</span>
-
-  <span class="big-emoji">💖</span>
-
-  <h2>Be happy, <span class="gradient-text">Caca!</span></h2>
-
-  <p class="message">Tetap jadi Caca yang istimewa dengan caramu sendiri. Semoga kamu dikelilingi orang-orang tulus, cinta yang baik, dan banyak cerita yang layak dikenang. Selamat ulang tahun! 🎆</p>
-
-  <div class="btnrow"><button class="btn" id="finalOpen">Klik buat lanjut</button></div>
-
-  <p class="small">the world is brighter with you in it ♡</p>
-
- </div>
-
-</section>
-
-
-
-<div class="modal" id="startModal">
-
- <div class="modal-card">
-
-  <span class="modal-icon">🎁</span>
-
-  <span class="kicker">psst... this is for you</span>
-
-  <h2>Hai, <span class="gradient-text">Caca!</span></h2>
-
-  <p>Ada ucapan kecil yang disiapkan khusus buat kamu. Nyalakan musiknya, tarik napas, dan nikmati kejutan ini sampai akhir. 🎶</p>
-
-  <button class="btn" id="startBtn">♫ Putar musik & mulai</button>
-
-  <p class="small" style="margin-top:13px">Pakai volume yang nyaman ya ✨</p>
-
- </div>
-
-</div>
-
-
-
-<div class="modal hidden" id="finalModal">
-
- <div class="modal-card">
-
-  <span class="modal-icon">💌</span>
-
-  <span class="kicker">one last thing</span>
-
-  <h2>Kiriman kecil <span class="gradient-text">untuk Caca</span></h2>
-
-  <p>lanjutkan ke WhatsApp</p>
-
-  <a class="btn" id="whatsappLink" href="https://wa.me/6285755024566?text=TERIMA%KASIH%YA%FENDI%HEHEHE" target="_blank" rel="noopener noreferrer">Buka WhatsApp ↗</a>
-
-  <div class="btnrow"><button class="btn ghost" id="closeFinal">Kembali ke ucapan</button></div>
-
- </div>
-
-</div>
-
-
-
-<script>
-
-const canvas=document.getElementById('fx'),ctx=canvas.getContext('2d');let W,H,particles=[],rockets=[],last=0;
-
-function resize(){W=innerWidth;H=innerHeight;canvas.width=W*devicePixelRatio;canvas.height=H*devicePixelRatio;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}addEventListener('resize',resize);resize();
-
-const colors=['#ff6fae','#ffd783','#c8aaff','#7cf7e8','#fff8ff','#ff956d'];
-
-function burst(x,y){for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,s=1.2+Math.random()*5;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:50+Math.random()*40,max:90,r:1+Math.random()*2.3,c:colors[Math.floor(Math.random()*colors.length)]})}}
-
-function launch(){rockets.push({x:W*(.1+Math.random()*.8),y:H+5,tx:W*(.1+Math.random()*.8),ty:H*(.12+Math.random()*.42),s:5+Math.random()*3,c:colors[Math.floor(Math.random()*colors.length)]})}
-
-function animate(t){ctx.clearRect(0,0,W,H);if(t-last>700){if(Math.random()<.75)launch();last=t}
-
-for(let i=rockets.length-1;i>=0;i--){let r=rockets[i],dx=r.tx-r.x,dy=r.ty-r.y,d=Math.hypot(dx,dy);if(d<r.s+2){burst(r.x,r.y);rockets.splice(i,1);continue}r.x+=dx/d*r.s;r.y+=dy/d*r.s;ctx.beginPath();ctx.arc(r.x,r.y,2,0,Math.PI*2);ctx.fillStyle=r.c;ctx.fill()}
-
-for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.035;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)}ctx.globalAlpha=1;requestAnimationFrame(animate)}requestAnimationFrame(animate);
-
-function celebration(){for(let i=0;i<5;i++)setTimeout(()=>burst(W*(.12+Math.random()*.76),H*(.12+Math.random()*.45)),i*220)}
-
-
-const startModal=document.getElementById('startModal'),finalModal=document.getElementById('finalModal');
-const birthdayMusic=document.getElementById('birthdayMusic');
-let playing=false;
-function syncMusicButton(){document.getElementById('musicToggle').style.display='block';document.getElementById('musicToggle').textContent=playing?'Ⅱ':'♫';}
-document.getElementById('startBtn').addEventListener('click',async()=>{
-  try { await birthdayMusic.play(); playing=true; }
-  catch(err) { alert('Musik belum bisa diputar. Pastikan file musik/musik.mp3 ada dan formatnya didukung browser.'); }
-  syncMusicButton();
-  document.body.classList.remove('locked');
-  startModal.classList.add('hidden');
-  celebration();
-  document.getElementById('step1').scrollIntoView({behavior:'smooth'});
-});
-document.getElementById('musicToggle').addEventListener('click',async()=>{
-  if(birthdayMusic.paused){
-    try { await birthdayMusic.play(); playing=true; } catch(err) { alert('Musik tidak dapat diputar. Periksa file musik/musik.mp3.'); }
-  } else { birthdayMusic.pause(); playing=false; }
-  syncMusicButton();
-});
-birthdayMusic.addEventListener('play',()=>{playing=true;syncMusicButton()});
-birthdayMusic.addEventListener('pause',()=>{playing=false;syncMusicButton()});
-document.querySelectorAll('.next').forEach(btn=>btn.addEventListener('click',()=>{
-  const target=document.getElementById(btn.dataset.next);
-  if(target){target.scrollIntoView({behavior:'smooth'});celebration()}
-}));
-const bar=document.getElementById('progressBar');
-const sections=[...document.querySelectorAll('.screen')];
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
-  if(e.isIntersecting){bar.style.width=((sections.indexOf(e.target)+1)/sections.length*100)+'%'}
-}),{threshold:.45});
-sections.forEach(s=>observer.observe(s));
-document.getElementById('finalOpen').addEventListener('click',()=>{finalModal.classList.remove('hidden');celebration()});
-document.getElementById('closeFinal').addEventListener('click',()=>finalModal.classList.add('hidden'));
-startModal.addEventListener('click',e=>{if(e.target===startModal){/* keep intro open until button pressed */}});
-setTimeout(()=>{if(!startModal.classList.contains('hidden'))celebration()},350);
-
-
-startModal.addEventListener('click',e=>{if(e.target===startModal){/* keep intro open until button pressed */}});
-
-setTimeout(()=>{if(!startModal.classList.contains('hidden'))celebration()},350);
-
-</script>
-
-</body>
-
-</html>
+<body class="antialiased">
+
+  <!-- =========================================================
+       TOP STICKY NAVIGATION BAR & SCROLL PROGRESS
+       ========================================================= -->
+  <header id="top-navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#F4F3EF]/95 backdrop-blur-md border-b-[1.5px] border-[#121316] text-[#121316]">
+    <!-- Top Scroll Progress Bar -->
+    <div class="w-full h-1.5 bg-[#E2E0D8] border-b border-[#121316]/20">
+      <div id="scroll-progress-bar" class="h-full bg-[#E84A27] transition-all duration-100" style="width: 0%;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <!-- Left: Brand & Active Section Indicator -->
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="#section-1" class="flex items-center gap-2.5 flex-shrink-0">
+          <span class="w-8 h-8 rounded-md bg-[#121316] text-[#F4F3EF] font-mono-tech font-bold text-xs flex items-center justify-center border border-[#121316]">
+            TP
+          </span>
+          <span class="font-display font-bold text-sm tracking-wider text-[#121316] hidden sm:inline">SLC // FATIR</span>
+        </a>
+        <span class="text-zinc-400 hidden sm:inline">/</span>
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="active-sec-badge" class="font-mono-tech text-xs font-bold px-2.5 py-0.5 rounded bg-[#E84A27] text-white border border-[#121316] flex-shrink-0">
+            01 / 10
+          </span>
+          <span id="active-sec-title" class="text-xs sm:text-sm text-[#121316] truncate font-semibold">
+            Sampul Presentasi
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Action Buttons -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <span class="hidden lg:inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#5A5D65] mr-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span> AUTO-SAVE
+        </span>
+
+        <button onclick="resetAllData()" class="flex items-center gap-1.5 bg-white hover:bg-zinc-100 border-[1.5px] border-[#121316] text-[#121316] px-3 py-1.5 rounded-lg text-xs font-display font-bold transition-colors cursor-pointer" title="Kembalikan teks ke awal">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span class="hidden md:inline">Reset Data</span>
+        </button>
+
+        <button onclick="printDocument()" class="flex items-center gap-1.5 bg-white hover:bg-zinc-100 border-[1.5px] border-[#121316] text-[#121316] px-3 py-1.5 rounded-lg text-xs font-display font-bold transition-colors cursor-pointer" title="Cetak / Simpan ke PDF">
+          <i class="fa-solid fa-print"></i>
+          <span class="hidden sm:inline">Cetak / PDF</span>
+        </button>
+
+        <button onclick="toggleFullscreen()" class="flex items-center gap-1.5 bg-[#121316] hover:bg-[#E84A27] border-[1.5px] border-[#121316] text-white px-3 py-1.5 rounded-lg text-xs font-display font-bold transition-colors cursor-pointer" title="Mode Presentasi Layar Penuh (F)">
+          <i class="fa-solid fa-expand" id="fs-icon"></i>
+          <span class="hidden sm:inline" id="fs-label">Presentasi (F)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN VERTICAL SCROLL CONTAINER (10 SECTIONS)
+       ========================================================= -->
+  <main id="main-scroll-container">
+
+    <!-- =========================================================
+         SECTION 01: SAMPUL (COVER - SWISS-GRID EDITORIAL)
+         ========================================================= -->
+    <section id="section-1" class="slc-section bg-swiss-paper px-4 sm:px-8 lg:px-12" data-num="01" data-title="Sampul">
+      <div class="max-w-7xl mx-auto w-full flex flex-col gap-8">
+        <!-- Top Coordinate Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-[1.5px] border-[#121316] pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 bg-[#E84A27] text-white font-mono-tech text-xs font-bold border border-[#121316] rounded">
+              DOC // 01
+            </span>
+            <p contenteditable="true" data-save="s1_sub" class="font-mono-tech text-xs sm:text-sm font-bold tracking-wider text-[#121316] uppercase">
+              SEMESTER GANJIL TA. 2026/2027 — TEKNIK PEMESINAN
+            </p>
+          </div>
+          <span class="font-mono-tech text-xs text-[#5A5D65] hidden sm:inline">
+            REF: SLC-TP-2026 // PORTOFOLIO REFLEKSI SISWA
+          </span>
+        </div>
+
+        <!-- Main Hero Grid: Clean Typographic Title + Compact Blueprint Graphic Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Main Headline (8 cols) -->
+          <div class="lg:col-span-8 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border-[1.5px] border-[#121316] text-xs font-mono-tech font-bold text-[#121316]">
+              <span class="w-2 h-2 rounded-full bg-[#E84A27]"></span>
+              <span>PRESENTASI CAPAIAN BELAJAR & RENCANA KARIER</span>
+            </div>
+
+            <h1 contenteditable="true" data-save="s1_title" class="text-5xl sm:text-6xl xl:text-[74px] font-bold leading-[0.98] tracking-tight text-[#121316] uppercase">
+              STUDENT-LED<br>
+              <span class="text-[#E84A27]">CONFERENCE</span>
+            </h1>
+
+            <p contenteditable="true" data-save="s1_desc" class="text-base sm:text-lg text-[#5A5D65] max-w-2xl leading-relaxed">
+              Laporan evaluasi mandiri mengenai perkembangan akademik, kedisiplinan kehadiran, pengalaman kewirausahaan kokurikuler, manajemen waktu, serta target masa depan di bidang Teknik Pemesinan.
+            </p>
+          </div>
+
+          <!-- Right Compact Technical Blueprint Spec Card (4 cols - clean, proportional, no huge photo) -->
+          <div class="lg:col-span-4">
+            <div class="swiss-card p-6 bg-white relative overflow-hidden">
+              <div class="flex items-center justify-between border-b border-zinc-200 pb-3 mb-4">
+                <span class="font-mono-tech text-[11px] font-bold text-[#5A5D65] uppercase">SPEC SHEET // TP-01</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#E84A27] border border-[#121316]"></span>
+              </div>
+
+              <!-- Clean Vector Precision Vernier/Gear Diagram -->
+              <div class="w-full h-36 rounded-xl bg-[#F4F3EF] border border-[#121316] flex items-center justify-center p-4 mb-4">
+                <svg viewBox="0 0 260 110" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Technical Grid Lines -->
+                  <line x1="10" y1="55" x2="250" y2="55" stroke="#121316" stroke-width="1" stroke-dasharray="4 4"/>
+                  <line x1="80" y1="10" x2="80" y2="100" stroke="#121316" stroke-width="1" stroke-dasharray="4 4"/>
+                  <!-- Precision Gear Outline -->
+                  <circle cx="80" cy="55" r="32" stroke="#121316" stroke-width="2.5" fill="#FFFFFF"/>
+                  <circle cx="80" cy="55" r="18" stroke="#E84A27" stroke-width="2.5"/>
+                  <circle cx="80" cy="55" r="6" fill="#121316"/>
+                  <!-- Gear Teeth -->
+                  <rect x="76" y="16" width="8" height="7" fill="#121316"/>
+                  <rect x="76" y="87" width="8" height="7" fill="#121316"/>
+                  <rect x="41" y="51" width="7" height="8" fill="#121316"/>
+                  <rect x="112" y="51" width="7" height="8" fill="#121316"/>
+                  <!-- Dimension Lines & Caliper Callout -->
+                  <line x1="130" y1="30" x2="240" y2="30" stroke="#121316" stroke-width="1.5"/>
+                  <line x1="130" y1="24" x2="130" y2="36" stroke="#121316" stroke-width="1.5"/>
+                  <line x1="240" y1="24" x2="240" y2="36" stroke="#121316" stroke-width="1.5"/>
+                  <text x="152" y="24" fill="#121316" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">TOL ±0.01 mm</text>
+                  <rect x="130" y="45" width="110" height="22" rx="4" fill="#121316"/>
+                  <text x="142" y="59" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">TEKNIK PEMESINAN</text>
+                  <text x="130" y="84" fill="#E84A27" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">STATUS: SIAP PRESENTASI</text>
+                </svg>
+              </div>
+
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-mono-tech text-[#5A5D65]">FOKUS KARIER:</span>
+                <span class="font-display font-bold text-[#121316] bg-[#F4F3EF] px-2.5 py-1 rounded border border-[#121316]">WIRAUSAHA TEKNIK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 3 Identity Metadata Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
+          <div class="swiss-card p-5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono-tech text-[11px] font-bold tracking-wider text-[#5A5D65] uppercase">01 // NAMA SISWA</span>
+              <i class="fa-solid fa-id-badge text-[#E84A27]"></i>
+            </div>
+            <p contenteditable="true" data-save="s1_nama" class="font-display text-2xl font-bold text-[#121316]">FATIR</p>
+          </div>
+
+          <div class="swiss-card p-5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono-tech text-[11px] font-bold tracking-wider text-[#5A5D65] uppercase">02 // KELAS</span>
+              <i class="fa-solid fa-layer-group text-[#121316]"></i>
+            </div>
+            <p contenteditable="true" data-save="s1_kelas" class="font-display text-2xl font-bold text-[#121316]">XI Teknik Pemesinan</p>
+          </div>
+
+          <div class="swiss-card p-5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono-tech text-[11px] font-bold tracking-wider text-[#5A5D65] uppercase">03 // WALI KELAS</span>
+              <i class="fa-solid fa-chalkboard-user text-[#121316]"></i>
+            </div>
+            <p contenteditable="true" data-save="s1_walikelas" class="font-display text-2xl font-bold text-[#121316]">[Isi Nama Wali Kelas]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 02: PERKEMBANGAN AKADEMIK
+         ========================================================= -->
+    <section id="section-2" class="slc-section bg-swiss-alt px-4 sm:px-8 lg:px-12" data-num="02" data-title="Perkembangan Akademik">
+      <div class="max-w-7xl mx-auto w-full flex flex-col gap-7">
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-[1.5px] border-[#121316] pb-4">
+          <div>
+            <p class="font-mono-tech text-xs font-bold tracking-widest text-[#E84A27] uppercase mb-1">BAGIAN 02 // EVALUASI PEMBELAJARAN</p>
+            <h2 contenteditable="true" data-save="s2_title" class="text-3xl sm:text-4xl font-bold text-[#121316] tracking-tight">Perkembangan Akademik</h2>
+          </div>
+          <span class="font-mono-tech text-sm font-bold px-3 py-1 bg-white border-[1.5px] border-[#121316] rounded-lg">02 / 10</span>
+        </div>
+
+        <!-- 4 Modular Bento Cards (2x2 Grid) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card 1: Hal yang Meningkat -->
+          <div class="swiss-card p-6 sm:p-7 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-[#E84A27] text-white border-[1.5px] border-[#121316] flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
+                <span class="font-mono-tech text-xs font-bold text-[#5A5D65] uppercase">INDIKATOR 01</span>
+              </div>
+              <span class="font-mono-tech text-xs font-bold px-2.5 py-0.5 rounded bg-[#F4F3EF] border border-[#121316]">MENINGKAT</span>
+            </div>
+            <div>
+              <h3 contenteditable="true" data-save="s2_c1_t" class="text-2xl font-bold text-[#121316] mb-2.5">Hal yang Meningkat</h3>
+              <p contenteditable="true" data-save="s2_c1_d" class="text-[15.5px] text-[#5A5D65] leading-relaxed">
+                Pemahaman materi pembelajaran produktif Teknik Pemesinan (kerja bangku, pengoperasian mesin bubut dasar, dan alat ukur presisi) serta ketepatan waktu dalam mengumpulkan tugas sekolah.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Strategi yang Berhasil -->
+          <div class="swiss-card p-6 sm:p-7 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-[#121316] text-white border-[1.5px] border-[#121316] flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <span class="font-mono-tech text-xs font-bold text-[#5A5D65] uppercase">INDIKATOR 02</span>
+              </div>
+              <span class="font-mono-tech text-xs font-bold px-2.5 py-0.5 rounded bg-[#F4F3EF] border border-[#121316]">METODE</span>
+            </div>
+            <div>
+              <h3 contenteditable="true" data-save="s2_c2_t" class="text-2xl font-bold text-[#121316] mb-2.5">Strategi yang Berhasil</h3>
+              <p contenteditable="true" data-save="s2_c2_d" class="text-[15.5px] text-[#5A5D65] leading-relaxed">
+                Mencatat langkah kerja sebelum praktik di bengkel, mengulang kembali materi pelajaran setelah pulang sekolah, dan aktif berdiskusi dengan teman kelompok saat mengerjakan tugas.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Area yang Perlu Diperkuat -->
+          <div class="swiss-card p-6 sm:p-7 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-[#F4F3EF] text-[#121316] border-[1.5px] border-[#121316] flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <span class="font-mono-tech text-xs font-bold text-[#5A5D65] uppercase">INDIKATOR 03</span>
+              </div>
+              <span class="font-mono-tech text-xs font-bold px-2.5 py-0.5 rounded bg-[#F4F3EF] border border-[#121316]">FOKUS EVALUASI</span>
+            </div>
+            <div>
+              <h3 contenteditable="true" data-save="s2_c3_t" class="text-2xl font-bold text-[#121316] mb-2.5">Area yang Perlu Diperkuat</h3>
+              <p contenteditable="true" data-save="s2_c3_d" class="text-[15.5px] text-[#5A5D65] leading-relaxed">
+                Ketelitian dalam membaca gambar kerja teknik (ukuran dan toleransi) serta pendalaman materi perhitungan kecepatan potong pada proses pemesinan.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4: Langkah Berikutnya -->
+          <div class="swiss-card-accent p-6 sm:p-7 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-[#E84A27] text-white border border-white/30 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-forward-step"></i>
+                </div>
+                <span class="font-mono-tech text-xs font-bold text-zinc-400 uppercase">INDIKATOR 04</span>
+              </div>
+              <span class="font-mono-tech text-xs font-bold px-2.5 py-0.5 rounded bg-white text-[#121316]">RENCANA AKSI</span>
+            </div>
+            <div>
+              <h3 contenteditable="true" data-save="s2_c4_t" class="text-2xl font-bold text-white mb-2.5">Langkah Berikutnya</h3>
+              <p contenteditable="true" data-save="s2_c4_d" class="text-[15.5px] text-zinc-300 leading-relaxed">
+                Rutin berlatih soal hitung pemesinan setiap minggu dan lebih proaktif bertanya kepada guru produktif apabila menemui bagian materi yang belum dipahami.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 03: PERKEMBANGAN KEHADIRAN SAYA (DENGAN KOLOM CATATAN)
+         ========================================================= -->
+    <section id="section-3" class="slc-section bg-swiss-paper px-4 sm:px-8 lg:px-12" data-num="03" data-title="Perkembangan Kehadiran Saya">
+      <div class="max-w-7xl mx-auto w-full flex flex-col gap-6">
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-[1.5px] border-[#121316] pb-4">
+          <div>
+            <p class="font-mono-tech text-xs font-bold tracking-widest text-[#E84A27] uppercase mb-1">BAGIAN 03 // REKAP KEHADIRAN & REFLEKSI KEDISIPLINAN</p>
+            <h2 contenteditable="true" data-save="s3_title" class="text-3xl sm:text-4xl font-bold text-[#121316] tracking-tight">Perkembangan Kehadiran Saya</h2>
+          </div>
+          <span class="font-mono-tech text-sm font-bold px-3 py-1 bg-white border-[1.5px] border-[#121316] rounded-lg">03 / 10</span>
+        </div>
+
+        <!-- 3 Horizontal Rows: Stat Box on Left + Catatan Column on Right -->
+        <div class="flex flex-col gap-4">
+          <!-- Row 1: Sakit (0 Hari) + Catatan -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <div class="md:col-span-3 swiss-card p-5 flex items-center justify-between">
+              <div>
+                <p class="font-mono-tech text-xs font-bold tracking-widest text-[#5A5D65] uppercase">SAKIT</p>
+                <p contenteditable="true" data-save="s3_sakit_num" class="font-display text-4xl font-bold text-[#121316] mt-0.5">0 <span class="text-base font-semibold text-[#5A5D65]">Hari</span></p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-[#F4F3EF] border-[1.5px] border-[#121316] flex items-center justify-center text-[#121316] text-lg">
+                <i class="fa-solid fa-notes-medical"></i>
+              </div>
+            </div>
+
+            <div class="md:col-span-9 swiss-card p-5 flex flex-col justify-center">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded bg-[#F4F3EF] border border-[#121316] font-mono-tech text-[10px] font-bold uppercase text-[#121316]">CATATAN // SAKIT</span>
+              </div>
+              <p contenteditable="true" data-save="s3_sakit_note" class="text-[15.5px] text-[#121316] leading-relaxed">
+                Kondisi kesehatan terjaga dengan baik sepanjang semester ganjil sehingga tidak ada ketidakhadiran karena sakit.
+              </p>
+            </div>
+          </div>
+
+          <!-- Row 2: Izin (0 Hari) + Catatan -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <div class="md:col-span-3 swiss-card p-5 flex items-center justify-between">
+              <div>
+                <p class="font-mono-tech text-xs font-bold tracking-widest text-[#5A5D65] uppercase">IZIN</p>
+                <p contenteditable="true" data-save="s3_izin_num" class="font-display text-4xl font-bold text-[#121316] mt-0.5">0 <span class="text-base font-semibold text-[#5A5D65]">Hari</span></p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-[#F4F3EF] border-[1.5px] border-[#121316] flex items-center justify-center text-[#121316] text-lg">
+                <i class="fa-solid fa-file-signature"></i>
+              </div>
+            </div>
+
+            <div class="md:col-span-9 swiss-card p-5 flex flex-col justify-center">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded bg-[#F4F3EF] border border-[#121316] font-mono-tech text-[10px] font-bold uppercase text-[#121316]">CATATAN // IZIN</span>
+              </div>
+              <p contenteditable="true" data-save="s3_izin_note" class="text-[15.5px] text-[#121316] leading-relaxed">
+                Tidak ada izin keperluan keluarga maupun pribadi yang meninggalkan kegiatan pembelajaran teori maupun praktik bengkel.
+              </p>
+            </div>
+          </div>
+
+          <!-- Row 3: Alpa (3 Hari) + Catatan -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <div class="md:col-span-3 swiss-card-accent p-5 flex items-center justify-between">
+              <div>
+                <p class="font-mono-tech text-xs font-bold tracking-widest text-zinc-400 uppercase">ALPA</p>
+                <p contenteditable="true" data-save="s3_alpa_num" class="font-display text-4xl font-bold text-white mt-0.5">3 <span class="text-base font-semibold text-zinc-400">Hari</span></p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-[#E84A27] text-white flex items-center justify-center text-lg">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+            </div>
+
+            <div class="md:col-span-9 swiss-card p-5 flex flex-col justify-center border-[#E84A27]">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded bg-[#E84A27] text-white font-mono-tech text-[10px] font-bold uppercase">CATATAN EVALUASI // ALPA</span>
+              </div>
+              <p contenteditable="true" data-save="s3_alpa_note" class="text-[15.5px] text-[#121316] font-medium leading-relaxed">
+                Terdapat 3 hari ketidakhadiran tanpa keterangan akibat kurang disiplin mengatur jam istirahat dan bangun pagi; menjadi evaluasi utama untuk diperbaiki pada semester depan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Discipline Reflection Banner -->
+        <div class="bg-[#121316] text-white border-[1.5px] border-[#121316] rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex items-start sm:items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[#E84A27] flex items-center justify-center text-xl text-white flex-shrink-0">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+            <div>
+              <p class="font-mono-tech text-xs font-bold tracking-widest text-[#E84A27] uppercase mb-1">REFLEKSI KEDISIPLINAN</p>
+              <p contenteditable="true" data-save="s3_refleksi" class="text-[15px] text-zinc-200 leading-relaxed">
+                Saya berkomitmen meningkatkan kedisiplinan dengan tidur lebih teratur, menyiapkan perlengkapan sekolah malam sebelumnya, dan segera memberi kabar ke wali kelas jika berhalangan hadir.
+              </p>
+            </div>
+          </div>
+          <div class="md:text-right flex-shrink-0 md:border-l border-zinc-700 md:pl-6">
+            <p class="font-mono-tech text-[11px] text-zinc-400 uppercase">TARGET SEMESTER DEPAN</p>
+            <p contenteditable="true" data-save="s3_target" class="font-display text-2xl font-bold text-white">0 Hari Alpa</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 04: SOROTAN & PENCAPAIAN SEMESTER
+         ========================================================= -->
+    <section id="section-4" class="slc-section bg-swiss-alt px-4 sm:px-8 lg:px-12" data-num="04" data-title="Sorotan & Pencapaian">
+      <div class="max-w-7xl mx-auto w-full flex flex-col gap-7">
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-[1.5px] border-[#121316] pb-4">
+          <div>
+            <p class="font-mono-tech text-xs font-bold tracking-widest text-[#E84A27] uppercase mb-1">BAGIAN 04 // REKAM JEJAK POSITIF</p>
+            <h2 contenteditable="true" data-save="s4_title" class="text-3xl sm:text-4xl font-bold text-[#121316] tracking-tight">Sorotan & Pencapaian Semester</h2>
+          </div>
+          <span class="font-mono-tech text-sm font-bold px-3 py-1 bg-white border-[1.5px] border-[#121316] rounded-lg">04 / 10</span>
+        </div>
+
+        <!-- 3 Main Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Card 1: Pencapaian Akademik Terbaik -->
+          <div class="swiss-card p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-[#121316] text-white flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="font-mono-tech text-sm font-bold px-2.5 py-1 rounded bg-[#F4F3EF] border border-[#121316]">01 // AKADEMIK</span>
+              </div>
+              <h3 contenteditable="true" data-save="s4_c1_t" class="text-2xl font-bold text-[#121316] mb-4 leading-snug">
+                Pencapaian Akademik Terbaik
+              </h3>
+              <ul class="space-y-3.5 text-[15.5px] text-[#5A5D65] leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-xs mt-1.5 text-[#E84A27]"></i>
+                  <span contenteditable="true" data-save="s4_c1_l1">Mampu memahami materi pembelajaran dengan lebih baik.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-xs mt-1.5 text-[#E84A27]"></i>
+                  <span contenteditable="true" data-save="s4_c1_l2">Menyelesaikan tugas-tugas sekolah dengan baik dan tepat waktu.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-xs mt-1.5 text-[#E84A27]"></i>
+                  <span contenteditable="true" data-save="s4_c1_l3">Memahami beberapa materi produktif Teknik Pemesinan.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pt-4 mt-6 border-t border-zinc-200 flex items-center justify-between font-mono-tech text-xs font-bold text-[#5A5D65]">
+              <span>KOMPETENSI & TUGAS</span>
+              <i class="fa-solid fa-award text-[#121316]"></i>
+            </div>
+          </div>
+
+          <!-- Card 2: Momen Paling Membanggakan -->
+          <div class="swiss-card-accent p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-[#E84A27] text-white flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-trophy"></i>
+                </div>
+                <span class="font-mono-tech text-sm font-bold px-2.5 py-1 rounded bg-white text-[#121316]">02 // BAZAR</span>
+              </div>
+              <h3 contenteditable="true" data-save="s4_c2_t" class="text-2xl font-bold text-white mb-4 leading-snug">
+                Momen Paling Membanggakan
+              </h3>
+              <ul class="space-y-3.5 text-[15.5px] text-zinc-300 leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-xs mt-1.5 text-[#E84A27]"></i>
+                  <span contenteditable="true" data-save="s4_c2_l1">Berhasil mengikuti kegiatan kokurikuler dan membuat produk Es Lumut Seto Josjis untuk bazar sekolah.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-xs mt-1.5 text-[#E84A27]"></i>
+                  <span contenteditable="true" data-save="s4_c2_l2">Bisa bekerja sama dengan teman dalam menyelesaikan proyek kelompok dengan baik.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pt-4 mt-6 border-t border-zinc-800 flex items-center justify-between font-mono-tech text-xs font-bold text-zinc-400">
+              <span>PROYEK KEWIRAUSAHAAN</span>
+              <i class="fa-solid fa-star text-[#E84A27]"></i>
+            </div>
+          </div>
+
+          <!-- Card 3: Perkembangan Terbesar -->
+          <div class="swiss-card p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-[#F4F3EF] text-[#121316] border-[1.5px] border-[#121316] flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <span class="font-mono-tech text-sm font-bold px-2.5 py-1 rounded bg-[#F4F3EF] border border-[#121316]">03 // KARAKTER</span>
+              </div>
+              <h3 contenteditable="true" data-save="s4_c3_t" class="text-2xl font-bold text-[#121316] mb-4 leading-snug">
+                Perkembangan Terbesar
+              </h3>
+              <ul class="space-y-3.5 text-[15.5px] text-[#5A5D65] leading-relaxed">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-xs mt-1.5 text-[#E84A27]"></i>
+                  <span contenteditable="true" data-save="s4_c3_l1">Lebih bertanggung jawab terhadap tugas.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-xs mt-1.5 text-[#E84A27]"></i>
+                  <span contenteditable="true" data-save="s4_c3_l2">Lebih berani menyampaikan pendapat.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-xs mt-1.5 text-[#E84A27]"></i>
+                  <span contenteditable="true" data-save="s4_c3_l3">Menjadi lebih mandiri dan mampu bekerja sama dalam kelompok.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pt-4 mt-6 border-t border-zinc-200 flex items-center justify-between font-mono-tech text-xs font-bold text-[#5A5D65]">
+              <span>KEMANDIRIAN & TIM</span>
+              <i class="fa-solid fa-user-shield text-[#121316]"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 05: AKTIVITAS KOKURIKULER SEMESTER INI + 3 FOTO DOKUMENTASI
+         ========================================================= -->
+    <section id="section-5" class="slc-section bg-swiss-paper px-4 sm:px-8 lg:px-12" data-num="05" data-title="Aktivitas Kokurikuler">
+      <div class="max-w-7xl mx-auto w-full flex flex-col gap-6">
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-[1.5px] border-[#121316] pb-4">
+          <div>
+            <p class="font-mono-tech text-xs font-bold tracking-widest text-[#E84A27] uppercase mb-1">BAGIAN 05 // PEMBELAJARAN KEWIRAUSAHAAN</p>
+            <h2 contenteditable="true" data-save="s5_title" class="text-3xl sm:text-4xl font-bold text-[#121316] tracking-tight">Aktivitas Kokurikuler Semester Ini</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-mono-tech text-[11px] font-bold text-[#121316] bg-white border-[1.5px] border-[#121316] px-3 py-1.5 rounded-lg no-print">
+              <i class="fa-solid fa-camera mr-1.5 text-[#E84A27]"></i>KLIK BINGKAI FOTO UNTUK UNGGAH
+            </span>
+            <span class="font-mono-tech text-sm font-bold px-3 py-1 bg-white border-[1.5px] border-[#121316] rounded-lg">05 / 10</span>
+          </div>
+        </div>
+
+        <!-- Top 3 Info Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="swiss-card-accent p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono-tech text-xs font-bold tracking-widest text-[#E84A27] uppercase">PRODUK BAZAR</span>
+              <i class="fa-solid fa-store text-zinc-300"></i>
+            </div>
+            <h3 contenteditable="true" data-save="s5_c1_t" class="text-xl font-bold text-white mb-2">Es Lumut Seto Josjis</h3>
+            <p contenteditable="true" data-save="s5_c1_d" class="text-[15px] text-zinc-300 leading-relaxed">
+              Membuat dan menjual produk Es Lumut Seto Josjis dalam kegiatan bazar sekolah sebagai bentuk pembelajaran kewirausahaan.
+            </p>
+          </div>
+
+          <div class="swiss-card p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono-tech text-xs font-bold tracking-widest text-[#5A5D65] uppercase">PERAN AKTIF</span>
+              <i class="fa-solid fa-people-carry-box text-[#121316]"></i>
+            </div>
+            <h3 contenteditable="true" data-save="s5_c2_t" class="text-xl font-bold text-[#121316] mb-2">Kontribusi Saya</h3>
+            <p contenteditable="true" data-save="s5_c2_d" class="text-[15px] text-[#5A5D65] leading-relaxed">
+              Ikut membantu persiapan bahan, proses pembuatan produk, pengemasan, dan penjualan bersama anggota kelompok.
+            </p>
+          </div>
+
+          <div class="swiss-card p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono-tech text-xs font-bold tracking-widest text-[#5A5D65] uppercase">INSIGHT USAHA</span>
+              <i class="fa-solid fa-lightbulb text-[#E84A27]"></i>
+            </div>
+            <h3 contenteditable="true" data-save="s5_c3_t" class="text-xl font-bold text-[#121316] mb-2">Pelajaran Utama yang Diperoleh</h3>
+            <p contenteditable="true" data-save="s5_c3_d" class="text-[15px] text-[#5A5D65] leading-relaxed">
+              Saya belajar tentang kerja sama, tanggung jawab, komunikasi, dan cara menjalankan usaha sederhana.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom 3 Documentation Photo Columns -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Photo Slot 1 -->
+          <div class="swiss-card p-3.5 flex flex-col justify-between">
+            <div class="photo-slot w-full h-52 rounded-xl bg-[#F4F3EF] border-[1.5px] border-dashed border-[#121316] flex flex-col items-center justify-center text-[#121316]" onclick="triggerUpload(1)">
+              <img id="doc-img-1" src="" alt="Foto Dokumentasi 1" class="hidden w-full h-full object-cover">
+              <div id="doc-placeholder-1" class="flex flex-col items-center justify-center p-4 text-center">
+                <div class="w-11 h-11 rounded-full bg-white border-[1.5px] border-[#121316] flex items-center justify-center mb-2 text-[#E84A27]">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <p class="font-mono-tech text-xs font-bold tracking-wider uppercase text-[#121316]">FOTO DOKUMENTASI 1</p>
+                <p class="text-[11px] text-[#5A5D65] mt-0.5">Klik untuk upload foto</p>
+              </div>
+              <div class="photo-overlay no-print">
+                <i class="fa-solid fa-camera text-xl mb-1.5 text-[#E84A27]"></i>
+                <span class="font-mono-tech text-xs font-bold tracking-wider">GANTI FOTO</span>
+              </div>
+              <input type="file" id="doc-input-1" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 1)">
+            </div>
+            <p contenteditable="true" data-save="s5_cap1" class="font-mono-tech text-xs font-bold text-center text-[#121316] pt-3 uppercase tracking-wider">
+              01 // Persiapan Bahan & Pembuatan
+            </p>
+          </div>
+
+          <!-- Photo Slot 2 -->
+          <div class="swiss-card p-3.5 flex flex-col justify-between">
+            <div class="photo-slot w-full h-52 rounded-xl bg-[#F4F3EF] border-[1.5px] border-dashed border-[#121316] flex flex-col items-center justify-center text-[#121316]" onclick="triggerUpload(2)">
+              <img id="doc-img-2" src="" alt="Foto Dokumentasi 2" class="hidden w-full h-full object-cover">
+              <div id="doc-placeholder-2" class="flex flex-col items-center justify-center p-4 text-center">
+                <div class="w-11 h-11 rounded-full bg-white border-[1.5px] border-[#121316] flex items-center justify-center mb-2 text-[#E84A27]">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <p class="font-mono-tech text-xs font-bold tracking-wider uppercase text-[#121316]">FOTO DOKUMENTASI 2</p>
+                <p class="text-[11px] text-[#5A5D65] mt-0.5">Klik untuk upload foto</p>
+              </div>
+              <div class="photo-overlay no-print">
+                <i class="fa-solid fa-camera text-xl mb-1.5 text-[#E84A27]"></i>
+                <span class="font-mono-tech text-xs font-bold tracking-wider">GANTI FOTO</span>
+              </div>
+              <input type="file" id="doc-input-2" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 2)">
+            </div>
+            <p contenteditable="true" data-save="s5_cap2" class="font-mono-tech text-xs font-bold text-center text-[#121316] pt-3 uppercase tracking-wider">
+              02 // Pengemasan Es Lumut Seto Josjis
+            </p>
+          </div>
+
+          <!-- Photo Slot 3 -->
+          <div class="swiss-card p-3.5 flex flex-col justify-between">
+            <div class="photo-slot w-full h-52 rounded-xl bg-[#F4F3EF] border-[1.5px] border-dashed border-[#121316] flex flex-col items-center justify-center text-[#121316]" onclick="triggerUpload(3)">
+              <img id="doc-img-3" src="" alt="Foto Dokumentasi 3" class="hidden w-full h-full object-cover">
+              <div id="doc-placeholder-3" class="flex flex-col items-center justify-center p-4 text-center">
+                <div class="w-11 h-11 rounded-full bg-white border-[1.5px] border-[#121316] flex items-center justify-center mb-2 text-[#E84A27]">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <p class="font-mono-tech text-xs font-bold tracking-wider uppercase text-[#121316]">FOTO DOKUMENTASI 3</p>
+                <p class="text-[11px] text-[#5A5D65] mt-0.5">Klik untuk upload foto</p>
+              </div>
+              <div class="photo-overlay no-print">
+                <i class="fa-solid fa-camera text-xl mb-1.5 text-[#E84A27]"></i>
+                <span class="font-mono-tech text-xs font-bold tracking-wider">GANTI FOTO</span>
+              </div>
+              <input type="file" id="doc-input-3" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 3)">
+            </div>
+            <p contenteditable="true" data-save="s5_cap3" class="font-mono-tech text-xs font-bold text-center text-[#121316] pt-3 uppercase tracking-wider">
+              03 // Kegiatan Penjualan di Bazar
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 06: TANTANGAN & RANCANGAN AKSI (INTERACTIVE CHECKBOXES)
+         ========================================================= -->
+    <section id="section-6" class="slc-section bg-swiss-alt px-4 sm:px-8 lg:px-12" data-num="06" data-title="Tantangan & Rancangan Aksi">
+      <div class="max-w-7xl mx-auto w-full flex flex-col gap-6">
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-[1.5px] border-[#121316] pb-4">
+          <div>
+            <p class="font-mono-tech text-xs font-bold tracking-widest text-[#E84A27] uppercase mb-1">BAGIAN 06 // TINJAUAN & RENCANA AKSI</p>
+            <h2 contenteditable="true" data-save="s6_title" class="text-3xl sm:text-4xl font-bold text-[#121316] tracking-tight">Tantangan & Rancangan Aksi</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-mono-tech text-[11px] font-bold text-[#121316] bg-white border-[1.5px] border-[#121316] px-3 py-1.5 rounded-lg no-print">
+              <i class="fa-regular fa-square-check mr-1.5 text-[#E84A27]"></i>KLIK STATUS UNTUK MENCENTANG
+            </span>
+            <span class="font-mono-tech text-sm font-bold px-3 py-1 bg-white border-[1.5px] border-[#121316] rounded-lg">06 / 10</span>
+          </div>
+        </div>
+
+        <!-- Responsive Structured Table -->
+        <div class="swiss-card overflow-x-auto">
+          <table class="w-full min-w-[780px] border-collapse text-left">
+            <thead>
+              <tr class="bg-[#121316] text-white font-mono-tech text-xs uppercase tracking-wider">
+                <th class="py-4 px-5 w-[16%]">Jenis Tantangan</th>
+                <th class="py-4 px-5 w-[24%]">Situasi</th>
+                <th class="py-4 px-5 w-[25%]">Solusi Konkret</th>
+                <th class="py-4 px-5 w-[14%] text-center">Indikator</th>
+                <th class="py-4 px-5 w-[21%]">Status Pencapaian</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y-[1.5px] divide-[#121316]/15 text-[15px]">
+              <!-- Row 1: Akademik (75%) -->
+              <tr class="hover:bg-[#F4F3EF]/70 transition-colors">
+                <td class="py-5 px-5 align-middle">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-[#121316] text-white flex items-center justify-center text-xs flex-shrink-0">
+                      <i class="fa-solid fa-book"></i>
+                    </span>
+                    <span contenteditable="true" data-save="s6_r1_type" class="font-display font-bold text-[#121316] text-base">AKADEMIK</span>
+                  </div>
+                </td>
+                <td contenteditable="true" data-save="s6_r1_sit" class="py-5 px-5 text-[#5A5D65] align-middle leading-snug">
+                  Terkadang masih kesulitan memahami beberapa materi pelajaran.
+                </td>
+                <td contenteditable="true" data-save="s6_r1_sol" class="py-5 px-5 text-[#121316] align-middle leading-snug">
+                  Belajar dan mengulang materi, serta lebih memahami pelajaran.
+                </td>
+                <td class="py-5 px-5 text-center align-middle">
+                  <span contenteditable="true" data-save="s6_r1_ind" class="inline-block font-mono-tech text-xl font-bold text-[#121316] bg-[#F4F3EF] border-[1.5px] border-[#121316] px-3.5 py-1 rounded-xl">75%</span>
+                </td>
+                <td class="py-4 px-5 align-middle">
+                  <div class="flex flex-col gap-1.5" data-status-row="1">
+                    <div class="status-option" data-val="Belum" onclick="selectStatus(this, 1)">
+                      <i class="fa-regular fa-square"></i><span>Belum</span>
+                    </div>
+                    <div class="status-option checked" data-val="Sebagian" onclick="selectStatus(this, 1)">
+                      <i class="fa-solid fa-square-check"></i><span>Sebagian</span>
+                    </div>
+                    <div class="status-option" data-val="Tercapai" onclick="selectStatus(this, 1)">
+                      <i class="fa-regular fa-square"></i><span>Tercapai</span>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 2: Personal (70%) -->
+              <tr class="bg-[#F4F3EF]/45 hover:bg-[#F4F3EF]/85 transition-colors">
+                <td class="py-5 px-5 align-middle">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-[#E84A27] text-white border border-[#121316] flex items-center justify-center text-xs flex-shrink-0">
+                      <i class="fa-solid fa-clock"></i>
+                    </span>
+                    <span contenteditable="true" data-save="s6_r2_type" class="font-display font-bold text-[#121316] text-base">PERSONAL</span>
+                  </div>
+                </td>
+                <td contenteditable="true" data-save="s6_r2_sit" class="py-5 px-5 text-[#5A5D65] align-middle leading-snug">
+                  Masih terkadang kurang disiplin dalam mengatur waktu.
+                </td>
+                <td contenteditable="true" data-save="s6_r2_sol" class="py-5 px-5 text-[#121316] align-middle leading-snug">
+                  Membuat jadwal kegiatan harian. Lebih disiplin dan tepat waktu.
+                </td>
+                <td class="py-5 px-5 text-center align-middle">
+                  <span contenteditable="true" data-save="s6_r2_ind" class="inline-block font-mono-tech text-xl font-bold text-[#121316] bg-white border-[1.5px] border-[#121316] px-3.5 py-1 rounded-xl">70%</span>
+                </td>
+                <td class="py-4 px-5 align-middle">
+                  <div class="flex flex-col gap-1.5" data-status-row="2">
+                    <div class="status-option" data-val="Belum" onclick="selectStatus(this, 2)">
+                      <i class="fa-regular fa-square"></i><span>Belum</span>
+                    </div>
+                    <div class="status-option checked" data-val="Sebagian" onclick="selectStatus(this, 2)">
+                      <i class="fa-solid fa-square-check"></i><span>Sebagian</span>
+                    </div>
+                    <div class="status-option" data-val="Tercapai" onclick="selectStatus(this, 2)">
+                      <i class="fa-regular fa-square"></i><span>Tercapai</span>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 3: Sosial (80%) -->
+              <tr class="hover:bg-[#F4F3EF]/70 transition-colors">
+                <td class="py-5 px-5 align-middle">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-[#121316] text-white flex items-center justify-center text-xs flex-shrink-0">
+                      <i class="fa-solid fa-comments"></i>
+                    </span>
+                    <span contenteditable="true" data-save="s6_r3_type" class="font-display font-bold text-[#121316] text-base">SOSIAL</span>
+                  </div>
+                </td>
+                <td contenteditable="true" data-save="s6_r3_sit" class="py-5 px-5 text-[#5A5D65] align-middle leading-snug">
+                  Terkadang masih malu untuk menyampaikan pendapat.
+                </td>
+                <td contenteditable="true" data-save="s6_r3_sol" class="py-5 px-5 text-[#121316] align-middle leading-snug">
+                  Berlatih berkomunikasi dan aktif dalam kelompok.
+                </td>
+                <td class="py-5 px-5 text-center align-middle">
+                  <span contenteditable="true" data-save="s6_r3_ind" class="inline-block font-mono-tech text-xl font-bold text-[#121316] bg-[#F4F3EF] border-[1.5px] border-[#121316] px-3.5 py-1 rounded-xl">80%</span>
+                </td>
+                <td class="py-4 px-5 align-middle">
+                  <div class="flex flex-col gap-1.5" data-status-row="3">
+                    <div class="status-option" data-val="Belum" onclick="selectStatus(this, 3)">
+                      <i class="fa-regular fa-square"></i><span>Belum</span>
+                    </div>
+                    <div class="status-option checked" data-val="Sebagian" onclick="selectStatus(this, 3)">
+                      <i class="fa-solid fa-square-check"></i><span>Sebagian</span>
+                    </div>
+                    <div class="status-option" data-val="Tercapai" onclick="selectStatus(this, 3)">
+                      <i class="fa-regular fa-square"></i><span>Tercapai</span>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 07: BAGAIMANA SAYA MENGGUNAKAN WAKTU & REFLEKSI (DIGABUNG)
+         ========================================================= -->
+    <section id="section-7" class="slc-section bg-swiss-paper px-4 sm:px-8 lg:px-12" data-num="07" data-title="Penggunaan Waktu & Refleksi">
+      <div class="max-w-7xl mx-auto w-full flex flex-col gap-6">
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-[1.5px] border-[#121316] pb-4">
+          <div>
+            <p class="font-mono-tech text-xs font-bold tracking-widest text-[#E84A27] uppercase mb-1">BAGIAN 07 // MANAJEMEN DIGITAL & EVALUASI WAKTU</p>
+            <h2 contenteditable="true" data-save="s7_title" class="text-3xl sm:text-4xl font-bold text-[#121316] tracking-tight">Bagaimana Saya Menggunakan Waktu & Refleksi</h2>
+          </div>
+          <span class="font-mono-tech text-sm font-bold px-3 py-1 bg-white border-[1.5px] border-[#121316] rounded-lg">07 / 10</span>
+        </div>
+
+        <!-- Top Section: 3 Cards Screen Time Data -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Card 1: Rata-rata Screen Time -->
+          <div class="swiss-card-accent p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono-tech text-xs font-bold tracking-widest text-[#E84A27] uppercase">RATA-RATA SCREEN TIME</span>
+              <i class="fa-solid fa-mobile-screen-button text-zinc-400"></i>
+            </div>
+            <p contenteditable="true" data-save="s7_screentime" class="font-display text-4xl sm:text-5xl font-bold text-white tracking-tight my-2">
+              4 Jam 19 Menit
+            </p>
+            <div class="mt-2 space-y-1.5">
+              <div class="flex justify-between font-mono-tech text-[11px] text-zinc-400">
+                <span>AKTUAL: 259 MNT</span>
+                <span>TARGET: 180 MNT</span>
+              </div>
+              <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden relative">
+                <div class="h-full bg-[#E84A27] rounded-full" style="width: 100%;"></div>
+                <div class="absolute top-0 bottom-0 w-1 bg-white" style="left: 69.5%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Aplikasi Utama -->
+          <div class="swiss-card p-6 flex flex-col justify-between">
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-9 h-9 rounded-lg bg-[#F4F3EF] border-[1.5px] border-[#121316] flex items-center justify-center text-[#121316]">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <h3 class="font-mono-tech text-xs font-bold tracking-widest uppercase text-[#5A5D65]">APLIKASI UTAMA</h3>
+            </div>
+            <p contenteditable="true" data-save="s7_apps" class="text-lg font-bold text-[#121316] leading-snug">
+              WhatsApp, TikTok, YouTube, dan aplikasi pembelajaran.
+            </p>
+          </div>
+
+          <!-- Card 3: Target Penggunaan -->
+          <div class="swiss-card p-6 flex flex-col justify-between">
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-9 h-9 rounded-lg bg-[#121316] text-white flex items-center justify-center">
+                <i class="fa-solid fa-hourglass-half"></i>
+              </div>
+              <h3 class="font-mono-tech text-xs font-bold tracking-widest uppercase text-[#5A5D65]">TARGET PENGGUNAAN</h3>
+            </div>
+            <p contenteditable="true" data-save="s7_target" class="text-lg font-bold text-[#121316] leading-snug">
+              Maksimal 3 jam sehari untuk hiburan di luar kebutuhan belajar.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Section: Refleksi Penggunaan Waktu (Merged) -->
+        <div class="swiss-card p-6 sm:p-7">
+          <div class="flex items-center gap-2.5 border-b-[1.5px] border-[#121316] pb-3.5 mb-5">
+            <span class="w-7 h-7 rounded-md bg-[#E84A27] text-white border border-[#121316] flex items-center justify-center text-xs">
+              <i class="fa-solid fa-rotate"></i>
+            </span>
+            <h3 class="font-display text-lg font-bold uppercase tracking-wider text-[#121316]">Refleksi Penggunaan Waktu</h3>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Refleksi 1 -->
+            <div class="p-4 rounded-xl bg-[#F4F3EF] border-[1.5px] border-[#121316] flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono-tech text-xs font-bold px-2 py-0.5 rounded bg-white border border-[#121316] text-[#121316]">01</span>
+                <h4 contenteditable="true" data-save="s7_r1_q" class="text-base font-bold text-[#121316]">Apakah waktu saya sudah seimbang?</h4>
+              </div>
+              <p contenteditable="true" data-save="s7_r1_a" class="text-[15px] text-[#5A5D65] leading-relaxed">
+                Belum sepenuhnya seimbang karena terkadang masih terlalu banyak menggunakan HP untuk hiburan.
+              </p>
+            </div>
+
+            <!-- Refleksi 2 -->
+            <div class="p-4 rounded-xl bg-[#F4F3EF] border-[1.5px] border-[#121316] flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono-tech text-xs font-bold px-2 py-0.5 rounded bg-white border border-[#121316] text-[#121316]">02</span>
+                <h4 contenteditable="true" data-save="s7_r2_q" class="text-base font-bold text-[#121316]">Kebiasaan apa yang ingin saya ubah?</h4>
+              </div>
+              <p contenteditable="true" data-save="s7_r2_a" class="text-[15px] text-[#5A5D65] leading-relaxed">
+                Mengurangi penggunaan HP yang tidak terlalu penting dan lebih mengutamakan belajar serta mengerjakan tugas.
+              </p>
+            </div>
+
+            <!-- Refleksi 3 -->
+            <div class="p-4 rounded-xl bg-[#121316] text-white border-[1.5px] border-[#121316] flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono-tech text-xs font-bold px-2 py-0.5 rounded bg-[#E84A27] text-white">03</span>
+                <h4 contenteditable="true" data-save="s7_r3_q" class="text-base font-bold text-white">Komitmen pekan depan saya</h4>
+              </div>
+              <p contenteditable="true" data-save="s7_r3_a" class="text-[15px] text-zinc-300 leading-relaxed">
+                Saya akan berusaha mengatur waktu dengan lebih baik, mengurangi bermain HP, dan lebih disiplin dalam belajar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 08: DEKLARASI JALUR KARIER SAYA (WIRAUSAHA TERPILIH)
+         ========================================================= -->
+    <section id="section-8" class="slc-section bg-swiss-alt px-4 sm:px-8 lg:px-12" data-num="08" data-title="Deklarasi Jalur Karier">
+      <div class="max-w-7xl mx-auto w-full flex flex-col gap-7">
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b-[1.5px] border-[#121316] pb-4">
+          <div>
+            <p class="font-mono-tech text-xs font-bold tracking-widest text-[#E84A27] uppercase mb-1">BAGIAN 08 // ORIENTASI MASA DEPAN</p>
+            <h2 contenteditable="true" data-save="s8_title" class="text-3xl sm:text-4xl font-bold text-[#121316] tracking-tight">Deklarasi Jalur Karier Saya</h2>
+          </div>
+          <span class="font-mono-tech text-sm font-bold px-3 py-1 bg-white border-[1.5px] border-[#121316] rounded-lg">08 / 10</span>
+        </div>
+
+        <!-- 3 Career Path Cards (Wirausaha Highlighted) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Option 1: Bekerja (3 cols) -->
+          <div class="lg:col-span-3 swiss-card-flat bg-white/80 p-6 flex flex-col justify-between opacity-75">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-[#F4F3EF] border border-[#121316] flex items-center justify-center text-[#121316] text-lg">
+                  <i class="fa-solid fa-industry"></i>
+                </div>
+                <i class="fa-regular fa-circle text-xl text-zinc-400"></i>
+              </div>
+              <p class="font-mono-tech text-xs font-bold tracking-widest text-[#5A5D65] uppercase mb-1">OPSI 01</p>
+              <h3 contenteditable="true" data-save="s8_opt1_t" class="text-2xl font-bold text-[#121316] mb-3">BEKERJA</h3>
+              <p contenteditable="true" data-save="s8_opt1_d" class="text-sm text-[#5A5D65] leading-relaxed">
+                Saya ingin bekerja setelah lulus SMK agar bisa mendapatkan pengalaman di dunia industri, mengembangkan keterampilan di bidang Teknik Pemesinan, serta memperoleh penghasilan sendiri.
+              </p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-zinc-200 font-mono-tech text-[11px] text-[#5A5D65]">
+              TENAGA KERJA INDUSTRI
+            </div>
+          </div>
+
+          <!-- Option 2: Universitas (3 cols) -->
+          <div class="lg:col-span-3 swiss-card-flat bg-white/80 p-6 flex flex-col justify-between opacity-75">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-[#F4F3EF] border border-[#121316] flex items-center justify-center text-[#121316] text-lg">
+                  <i class="fa-solid fa-university"></i>
+                </div>
+                <i class="fa-regular fa-circle text-xl text-zinc-400"></i>
+              </div>
+              <p class="font-mono-tech text-xs font-bold tracking-widest text-[#5A5D65] uppercase mb-1">OPSI 02</p>
+              <h3 contenteditable="true" data-save="s8_opt2_t" class="text-2xl font-bold text-[#121316] mb-3">UNIVERSITAS</h3>
+              <p contenteditable="true" data-save="s8_opt2_d" class="text-sm text-[#5A5D65] leading-relaxed">
+                Saya ingin melanjutkan pendidikan ke perguruan tinggi dengan mengambil jurusan Teknik Mesin agar memiliki pengetahuan serta keterampilan yang lebih luas di bidang manufaktur.
+              </p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-zinc-200 font-mono-tech text-[11px] text-[#5A5D65]">
+              STUDI LANJUT TEKNIK MESIN
+            </div>
+          </div>
+
+          <!-- Option 3: WIRAUSAHA (6 cols - ACTIVE SELECTED) -->
+          <div class="lg:col-span-6 swiss-card-accent p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div class="inline-flex items-center gap-2 bg-[#E84A27] text-white border border-white/30 px-4 py-1.5 rounded-full font-mono-tech text-xs font-bold tracking-widest uppercase">
+                  <span>JALUR DIPILIH ✓</span>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-white text-[#121316] flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-gears"></i>
+                </div>
+              </div>
+
+              <h3 contenteditable="true" data-save="s8_opt3_t" class="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
+                WIRAUSAHA
+              </h3>
+
+              <p contenteditable="true" data-save="s8_opt
